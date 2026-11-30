@@ -2,18 +2,19 @@ interface OptionCardProps {
   name: string;
   desc: string;
   selected: boolean;
+  onClick: () => void;
 }
-// the option card is static for now, pre selected options
 
-const OptionCard = ({ name, desc, selected }: OptionCardProps) => {
+const OptionCard = ({ name, desc, selected, onClick }: OptionCardProps) => {
   return (
     <div
-      className={`flex items-start gap-3 p-4 min-h-18 rounded-xl border-2 border-slate-900 ${
+      onClick={onClick}
+      className={`flex items-start gap-3 p-4 min-h-18 rounded-xl border-2 border-slate-900 cursor-pointer ${
         selected ? "bg-rose-100" : "bg-white"
       }`}
     >
       <span
-        className={`w-5 h-5 shrink-0 mt-0.5 rounded-md border-2 border-slate-900
+        className={`w-5 h-5 shrink-0 mt-0.5 rounded-md border-2 border-slate-900 cursor-pointer
           grid place-items-center text-sm font-extrabold text-white ${
             selected ? "bg-slate-900" : "bg-transparent"
           }`}

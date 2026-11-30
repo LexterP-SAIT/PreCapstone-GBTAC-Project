@@ -11,22 +11,27 @@ import RunBar from "@/components/RunBar";
 
 const OptionPicker = () => {
   const [currentGroup, setCurrentGroup] = useState(0);
-  const [selections, setSelections] = useState(GROUPS.map((group) => [...group.pick]));
+  const [selections, setSelections] = useState(GROUPS.map(() => null as number | null));
   const group = GROUPS[currentGroup];
-  const ticked = selections[currentGroup];
   
-  //select all and clear all functions
-  const handleSelectAll = () => {
-    setSelections((prev) =>
-    prev.map((selected, index) =>
-      index === currentGroup ? group.options.map((_, i) => i) : selected))
-  };
-
-  const handleClearAll = () => {
+  //handles selection, next and back buttons
+  const handleSelect = (position: number) => {
     setSelections((prev) =>
       prev.map((selected, index) =>
-        index === currentGroup ? [] : selected)
+        index === currentGroup ? selected === position ? null : position : selected)
     );
+  };
+
+  const handleNext = () => {
+    if (currentGroup < GROUPS.length - 1) {
+      setCurrentGroup((prev) => prev + 1);
+    }
+  };
+
+  const handleBack = () => {
+    if (currentGroup > 0) {
+      setCurrentGroup((prev) => prev - 1);
+    }
   };
 
   return (
@@ -51,7 +56,7 @@ const OptionPicker = () => {
           />
         </div>
 
-        <GroupTabs />
+        <GroupTabs currentGroup={currentGroup} setCurrentGroup={setCurrentGroup} />
 
         <section className="bg-white rounded-2xl border-2 border-slate-900 p-5 sm:p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 mb-4">
@@ -62,32 +67,35 @@ const OptionPicker = () => {
             </div>
             <div className="flex items-baseline gap-3.5 text-sm font-bold">
               <span>
-                {ticked.length} of {group.options.length} selected.
+                {selections[currentGroup] !== null ? 1 : 0} of 1 selected.
               </span>
-              <button 
-              className="text-red-700 underline underline-offset-2"
-              onClick={handleSelectAll}>
-                select all</button>
-              <button 
-              className="text-red-700 underline underline-offset-2"
-                onClick={handleClearAll}>
-                clear</button>
             </div>
           </div>
 
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-3">
-            {group.options.map((option, position) => (
-              <OptionCard key={option.name} name={option.name} desc={option.desc} selected={ticked.includes(position)} />
-            ))}
+          <div className="flex justify-center">
+            <div className="w-full max-w-md">
+              <OptionCard name={group.options[0].name}
+              desc={group.options[0].desc}
+              selected={selections[currentGroup] === 0}
+              onClick={() => handleSelect(0)} />
+              </div>
           </div>
 
           <div className="flex justify-between gap-2.5 mt-5">
-            <div className="min-h-10 px-4 rounded-full border-2 border-slate-900 bg-white font-bold text-sm grid place-items-center">
+            <button 
+            type="button"
+            onClick={handleBack}
+            disabled={currentGroup === 0}
+            className="min-h-10 px-4 rounded-full border-2 border-slate-900 bg-white font-bold text-sm grid place-items-center cursor-pointer">
               ← Back
-            </div>
-            <div className="min-h-10 px-4 rounded-full border-2 border-slate-900 bg-white font-bold text-sm grid place-items-center">
+            </button>
+            <button
+            type="button"
+            onClick={handleNext}
+            disabled={currentGroup === GROUPS.length - 1}
+            className="min-h-10 px-4 rounded-full border-2 border-slate-900 bg-white font-bold text-sm grid place-items-center cursor-pointer">
               Next →
-            </div>
+            </button>
           </div>
         </section>
 
