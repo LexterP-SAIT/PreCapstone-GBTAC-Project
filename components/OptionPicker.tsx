@@ -1,32 +1,54 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import Link from "next/link";
 import { GROUPS } from "@/data/options";
+import { useSimulation } from "@/components/simContext";
 import GroupTabs from "@/components/GroupTabs";
 import OptionCard from "@/components/OptionCard";
 import SelectionSummary from "@/components/SelectionSummary";
 import RunBar from "@/components/RunBar";
 
-
-
 const OptionPicker = () => {
-  const [currentGroup, setCurrentGroup] = useState(0);
-  const [selections, setSelections] = useState(GROUPS.map((group) => [...group.pick]));
+  const [currentGroup] = useState(0);
+  const [selections, setSelections] = useState(
+    GROUPS.map((group) => [...group.pick]),
+  );
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const {
+    allRows,
+    stats: csvStats,
+    isParsing,
+    parseProgress,
+    parseError,
+    uploadCsvFile,
+    clearDataset,
+  } = useSimulation();
+
   const group = GROUPS[currentGroup];
   const ticked = selections[currentGroup];
-  
-  //select all and clear all functions
+
+  // select all and clear all functions
   const handleSelectAll = () => {
     setSelections((prev) =>
-    prev.map((selected, index) =>
-      index === currentGroup ? group.options.map((_, i) => i) : selected))
+      prev.map((selected, index) =>
+        index === currentGroup ? group.options.map((_, i) => i) : selected,
+      ),
+    );
   };
 
   const handleClearAll = () => {
     setSelections((prev) =>
-      prev.map((selected, index) =>
-        index === currentGroup ? [] : selected)
+      prev.map((selected, index) => (index === currentGroup ? [] : selected)),
     );
+  };
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    await uploadCsvFile(file);
+    e.target.value = "";
   };
 
   return (
@@ -38,9 +60,12 @@ const OptionPicker = () => {
         <h2 className="text-[clamp(28px,4.4vw,44px)] leading-tight font-extrabold text-slate-900 mt-1.5 mb-2.5 text-balance">
           What should we build?
         </h2>
-       
+
         <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 mb-5">
-          <label htmlFor="study" className="text-sm font-bold tracking-wide uppercase text-slate-500">
+          <label
+            htmlFor="study"
+            className="text-sm font-bold tracking-wide uppercase text-slate-500"
+          >
             Study name
           </label>
           <input
@@ -51,33 +76,144 @@ const OptionPicker = () => {
           />
         </div>
 
+        <section className="mb-6 rounded-2xl border-2 border-slate-900 bg-slate-50 p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-900">
+                Upload HTAP CSV
+              </h3>
+              <p className="text-xs text-slate-600 mt-0.5">
+                Accepts <code>.csv</code> files only (raw or cleaned HTAP
+                output). Out-of-scope rows are filtered automatically.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".csv,text/csv"
+                onChange={handleFileChange}
+                className="hidden"
+              />
+              <button
+                type="button"
+                disabled={isParsing}
+                onClick={() => fileInputRef.current?.click()}
+                className="min-h-10 px-4 rounded-xl border-2 border-slate-900 bg-[#1C7C7D] text-white text-sm font-bold
+                  cursor-pointer hover:bg-[#166364] disabled:opacity-50 transition-colors"
+              >
+                {isParsing
+                  ? `Parsing CSV (${parseProgress}%)...`
+                  : csvStats
+                    ? "Replace CSV"
+                    : "Upload CSV"}
+              </button>
+              {csvStats && !isParsing && (
+                <>
+                  <Link
+                    href="/results/csv"
+                    className="min-h-10 px-4 rounded-xl border-2 border-slate-900 bg-red-700 text-white text-sm font-bold
+    grid place-items-center hover:bg-red-800 transition-colors"
+                  >
+                    View Results ({allRows.length.toLocaleString()})
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={clearDataset}
+                    className="min-h-10 px-3 rounded-xl border-2 border-slate-900 bg-white text-slate-800 text-xs font-bold
+                      cursor-pointer hover:bg-slate-100 transition-colors"
+                  >
+                    Clear
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+
+          {isParsing && (
+            <div className="mt-3 w-full h-2.5 bg-slate-200 rounded-full overflow-hidden border border-slate-900">
+              <div
+                className="h-full bg-[#1C7C7D] transition-all duration-150"
+                style={{ width: `${parseProgress}%` }}
+              />
+            </div>
+          )}
+
+          {parseError && (
+            <p className="mt-3 text-xs font-bold text-red-700">{parseError}</p>
+          )}
+
+          {csvStats && !isParsing && (
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs font-semibold text-slate-700">
+              <span>
+                File: <b className="text-slate-900">{csvStats.fileName}</b> (
+                {csvStats.format} format)
+              </span>
+              <span>
+                Scanned:{" "}
+                <b className="text-slate-900">
+                  {csvStats.totalRowsScanned.toLocaleString()}
+                </b>
+              </span>
+              <span>
+                In-scope rows:{" "}
+                <b className="text-[#1C7C7D]">
+                  {csvStats.inScopeRows.toLocaleString()}
+                </b>
+              </span>
+              <span>
+                Excluded out-of-scope/foundation:{" "}
+                <b className="text-slate-900">
+                  {(
+                    csvStats.skippedOutOfScope +
+                    csvStats.skippedDuplicateOrFoundation
+                  ).toLocaleString()}
+                </b>
+              </span>
+            </div>
+          )}
+        </section>
+
         <GroupTabs />
 
         <section className="bg-white rounded-2xl border-2 border-slate-900 p-5 sm:p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 mb-4">
             <div className="flex flex-wrap items-baseline gap-x-3">
-              <span className="text-sm font-extrabold text-red-700">Part 1 Options:</span>
-              <h3 className="text-xl font-extrabold text-slate-900">{group.title}</h3>
+              <span className="text-sm font-extrabold text-red-700">
+                Part 1 Options:
+              </span>
+              <h3 className="text-xl font-extrabold text-slate-900">
+                {group.title}
+              </h3>
               <span className="text-sm text-slate-500">{group.q}</span>
             </div>
             <div className="flex items-baseline gap-3.5 text-sm font-bold">
               <span>
                 {ticked.length} of {group.options.length} selected.
               </span>
-              <button 
-              className="text-red-700 underline underline-offset-2"
-              onClick={handleSelectAll}>
-                select all</button>
-              <button 
-              className="text-red-700 underline underline-offset-2"
-                onClick={handleClearAll}>
-                clear</button>
+              <button
+                className="text-red-700 underline underline-offset-2"
+                onClick={handleSelectAll}
+              >
+                select all
+              </button>
+              <button
+                className="text-red-700 underline underline-offset-2"
+                onClick={handleClearAll}
+              >
+                clear
+              </button>
             </div>
           </div>
 
           <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-3">
             {group.options.map((option, position) => (
-              <OptionCard key={option.name} name={option.name} desc={option.desc} selected={ticked.includes(position)} />
+              <OptionCard
+                key={option.name}
+                name={option.name}
+                desc={option.desc}
+                selected={ticked.includes(position)}
+              />
             ))}
           </div>
 
