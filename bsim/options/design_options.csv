@@ -1,0 +1,49 @@
+
+
+# Design variables and the options the user can tick. One row per option. Edit values here; no code change needed.
+# Columns: variable,key,label,value,value2,fuel,source   (source is last and may contain commas)
+#
+# What value / value2 mean for each variable:
+#   building_type : value = total floor area (m2), value2 = number of storeys
+#   ceiling, wall : value = effective R-value (imperial, ft2.F.h/Btu)
+#   shgc          : value = solar heat gain coefficient
+#   uvalue        : value = window U-value (W/m2.K; HTAP does not state the unit, consistent with W/m2.K)
+#   dwhr          : value = drain water heat recovery effectiveness (0-1)
+#   heating       : value = heating COP or efficiency, value2 = cooling COP (0 = the system does not cool), fuel = GAS or ELECTRIC
+#   ventilation   : value = sensible recovery efficiency SRE (0-1), value2 = 1 if a mechanical ventilation system runs, 0 if none
+#   airtightness  : value = air changes per hour at 50 Pa (ACH50)
+#   dhw           : value = efficiency (EF) or COP, fuel = GAS or ELECTRIC
+variable,key,label,value,value2,fuel,source
+building_type,SINGLE_DETACHED,Single detached 2100 sq ft,195.1,2,,Client reference house: 2100 square feet = 195.1 m2. Two storeys is an assumption from the reference picture
+ceiling,CEIL_R40,R-40,40,,,Client list; HTAP Opt-AtticCeilings 'CeilR40'
+ceiling,CEIL_R50,R-50,50,,,Client list; HTAP Opt-AtticCeilings 'CeilR50'
+ceiling,CEIL_R60,R-60,60,,,Client list; HTAP Opt-AtticCeilings 'CeilR60'
+shgc,SHGC_0251,0.251,0.251,,,Client list
+shgc,SHGC_0483,0.483,0.483,,,Client list
+shgc,SHGC_0492,0.492,0.492,,,Client list
+uvalue,U_108,1.08,1.08,,,Client list
+uvalue,U_165,1.65,1.65,,,Client list
+uvalue,U_182,1.82,1.82,,,Client list
+dwhr,DWHR_NONE,No DWHR,0,,,Client list; HTAP Opt-DWHR 'none'
+dwhr,DWHR_30,DWHR 30%,0.30,,,Client list; HTAP Opt-DWHR 'DWHR-eff-30'
+dwhr,DWHR_55,DWHR 55%,0.55,,,Client list; HTAP Opt-DWHR 'DWHR-eff-55'
+heating,GSHP,GSHP,4.7,3.0,ELECTRIC,HTAP Opt-Heating-Cooling 'GSHP': heating COP 4.7 and cooling COP 3 (Opt-H2K-Type2HeatCOP / Type2CoolCOP)
+heating,GAS_CONDENSING,Condensing furnace,0.92,0,GAS,Client reference sheet: 'Furnace: NG-Condensing Efficiency 92%' (HTAP lists 96% for its condensing furnace). No air conditioning
+heating,ASHP,ASHP,3.66,4.0,ELECTRIC,HTAP Opt-Heating-Cooling 'ASHP': heating COP 3.66 at the 8.3 C rating temperature and cooling COP 4.0. A rated COP is higher than a Calgary seasonal COP
+ventilation,VENT_NONE,No heat recovery,0,0,,Client list ('No Vent Heat Recovery'); read here as no mechanical ventilation system (HTAP Opt-VentSystem 'NA')
+ventilation,VENT_FANS_SRE0,Vent fans (SRE 0),0,1,,Client list; HTAP Opt-VentSystem 'VentFans_sre_0'
+ventilation,HRV_SRE70,HRV (SRE 70),0.70,1,,Client list; HTAP Opt-VentSystem 'HRV_sre_70' (sensible recovery efficiency 70% at 0 C)
+airtightness,ACH_0_6,0.6,0.6,,,Client list (ACH at 50 Pa)
+airtightness,ACH_1_0,1.0,1.0,,,Client list (ACH at 50 Pa)
+airtightness,ACH_1_5,1.5,1.5,,,Client list (ACH at 50 Pa)
+airtightness,ACH_2_5,2.5,2.5,,,Client list (ACH at 50 Pa); equals the HTAP 'ACH_NBC' value
+airtightness,ACH_3_5,3.5,3.5,,,Client list (ACH at 50 Pa)
+wall,WALL_R20,R-20,20,,,Client list; HTAP Opt-AboveGradeWall 'NC_R-20(eff)_2x6-24inOC_2lb.ClosedCellSprayFoam_poly_vb'
+wall,WALL_R25,R-25,25,,,Client list; HTAP Opt-AboveGradeWall 'NC_R-25(eff)_2x6-16inOC_R22-batt+1.5inXPS_poly_vb'
+wall,WALL_R30,R-30,30,,,Client list; HTAP Opt-AboveGradeWall 'NC_R-30(eff)_2x6-16inOC_R24-batt+3inMineralWool_poly_vb'
+wall,WALL_R33,R-33,33,,,Client list; HTAP Opt-AboveGradeWall 'NC_R-33(eff)_2x6-16inOC_R24-batt+3inXPS_poly_vb'
+wall,WALL_R40,R-40,40,,,Client list; HTAP Opt-AboveGradeWall 'NC_R-40(eff)_2x6-16inOC_R24-batt+4.5inXPS_poly_vb'
+dhw,DHW_GAS_TANK,Gas tank,0.67,,GAS,Client list ('NG-Conventional Tank'); HTAP Opt-DHWSystem 'BaseDHW' (gas, 190 L tank, EF 0.67)
+dhw,DHW_GAS_INST,Gas instantaneous,0.95,,GAS,Client list; HTAP Opt-DHWSystem 'GasInstantaneous' (EF 0.95)
+dhw,DHW_ELEC_HP,Electric heat pump,2.30,,ELECTRIC,Client list; HTAP Opt-DHWSystem 'elec_heatpump_ef2.30' (COP 2.30 as named by the client)
+dhw,DHW_ELEC_TANKLESS,Electric tankless,0.94,,ELECTRIC,Client list; HTAP Opt-DHWSystem 'elec_tankless_ef0.94' (EF 0.94)

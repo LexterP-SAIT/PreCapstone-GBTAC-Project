@@ -291,7 +291,7 @@ export default function CsvResultsPage() {
             <h1 className="text-3xl font-bold tracking-wider text-[#4A463C]">
               CSV Simulation Results
             </h1>
-            <p className="text-xs font-semibold text-slate-500 mt-0.5">
+            <p className="text-sm font-semibold text-slate-500 mt-0.5">
               {stats
                 ? `${stats.fileName} · ${FORMAT_LABELS[stats.format] ?? stats.format} · ${stats.inScopeRows.toLocaleString()} in-scope rows`
                 : "Upload an HTAP or external simulation CSV to inspect in-scope results"}
@@ -310,7 +310,7 @@ export default function CsvResultsPage() {
               type="button"
               disabled={isParsing}
               onClick={() => fileInputRef.current?.click()}
-              className="px-4 py-2 text-xs font-bold tracking-wider text-white bg-[#1C7C7D] border-2 border-black rounded-md hover:bg-[#166364] transition-colors cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 text-sm font-bold tracking-wider text-white bg-[#1C7C7D] border-2 border-black rounded-md hover:bg-[#166364] transition-colors cursor-pointer disabled:opacity-50"
             >
               {isParsing
                 ? `Parsing (${parseProgress}%)...`
@@ -322,14 +322,14 @@ export default function CsvResultsPage() {
               type="button"
               disabled={visibleRows.length === 0}
               onClick={handleExportCSV}
-              className="px-4 py-2 text-xs font-bold tracking-wider text-white bg-[#C8553D] border-2 border-black rounded-md hover:bg-[#b04833] transition-colors cursor-pointer disabled:opacity-40"
+              className="px-4 py-2 text-sm font-bold tracking-wider text-white bg-[#C8553D] border-2 border-black rounded-md hover:bg-[#b04833] transition-colors cursor-pointer disabled:opacity-40"
             >
               Export CSV
             </button>
             <button
               type="button"
               onClick={handleClearFilters}
-              className="px-4 py-2 text-xs font-bold tracking-wider text-[#4A463C] bg-white border-2 border-black rounded-md hover:bg-slate-100 transition-colors cursor-pointer"
+              className="px-4 py-2 text-sm font-bold tracking-wider text-[#4A463C] bg-white border-2 border-black rounded-md hover:bg-slate-100 transition-colors cursor-pointer"
             >
               Clear chart filters
             </button>
@@ -346,7 +346,7 @@ export default function CsvResultsPage() {
         )}
 
         {parseError && (
-          <div className="p-4 rounded-xl border-2 border-red-700 bg-red-50 text-sm font-bold text-red-800">
+          <div className="p-4 rounded-xl border-2 border-red-700 bg-red-50 text-base font-bold text-red-800">
             {parseError}
           </div>
         )}
@@ -358,7 +358,7 @@ export default function CsvResultsPage() {
                 ? "No in-scope rows found in this CSV"
                 : "No CSV uploaded yet"}
             </h2>
-            <p className="text-sm text-slate-600 max-w-xl mx-auto">
+            <p className="text-base text-slate-600 max-w-xl mx-auto">
               Upload a raw HTAP output CSV, cleaned HTAP CSV, or external
               simulation CSV whose parameter values fall within the
               project&apos;s 9 design option groups.
@@ -367,13 +367,13 @@ export default function CsvResultsPage() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="px-5 py-2.5 text-sm font-bold text-white bg-[#1C7C7D] border-2 border-black rounded-lg hover:bg-[#166364] cursor-pointer"
+                className="px-5 py-2.5 text-base font-bold text-white bg-[#1C7C7D] border-2 border-black rounded-lg hover:bg-[#166364] cursor-pointer"
               >
                 Upload CSV
               </button>
               <Link
                 href="/#inputs"
-                className="px-5 py-2.5 text-sm font-bold text-slate-900 bg-white border-2 border-black rounded-lg hover:bg-slate-100"
+                className="px-5 py-2.5 text-base font-bold text-slate-900 bg-white border-2 border-black rounded-lg hover:bg-slate-100"
               >
                 ← Back to options
               </Link>
@@ -384,7 +384,7 @@ export default function CsvResultsPage() {
             {lowestRow && (
               <div className="relative w-full bg-[#1C7C7D] border-2 border-[#2B2A33] rounded-[21px] p-6 text-white shadow-[0px_6px_4px_rgba(0,0,0,0.25)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="text-xs font-bold tracking-wider uppercase text-teal-100">
+                  <div className="text-base font-bold tracking-wider uppercase text-teal-100">
                     LOWEST EMISSION OF {visibleRows.length.toLocaleString()}{" "}
                     IN-SCOPE COMBINATIONS
                   </div>
@@ -392,7 +392,7 @@ export default function CsvResultsPage() {
                     {lowestRow.co2Kg.toLocaleString("en-US")}{" "}
                     <span className="text-lg font-normal">kg CO₂ per year</span>
                   </div>
-                  <div className="text-sm text-teal-100 font-medium">
+                  <div className="text-base text-teal-100 font-medium">
                     {lowestRow.energyKwh.toLocaleString("en-US")} kWh/yr · HDI{" "}
                     {lowestRow.hdi} kWh/m²
                     {lowestRow.utilBillNet !== null
@@ -400,7 +400,7 @@ export default function CsvResultsPage() {
                       : ""}
                   </div>
                 </div>
-                <div className="max-w-2xl text-xs leading-relaxed text-teal-50">
+                <div className="max-w-2xl test-base leading-relaxed text-teal-50">
                   {formatRowDescription(lowestRow)}
                 </div>
               </div>
@@ -408,7 +408,7 @@ export default function CsvResultsPage() {
 
             <div className="relative w-full bg-white border-2 border-[#2B2A33] rounded-[21px] shadow-[0px_6px_4px_rgba(0,0,0,0.25)] p-6 overflow-x-auto">
               <div
-                className="grid grid-cols-12 text-center text-xs font-bold text-black border-b border-slate-200 pb-3 mb-2"
+                className="grid grid-cols-12 text-center text-sm font-bold text-black border-b border-slate-200 pb-3 mb-2"
                 style={{ minWidth: "980px" }}
               >
                 {axes.map((axis) => (
@@ -496,7 +496,11 @@ export default function CsvResultsPage() {
                     return (
                       <div
                         key={axis.key}
-                        className="absolute top-0 bottom-0 flex flex-col justify-between items-center -translate-x-1/2"
+                        className={`absolute top-0 bottom-0 flex flex-col items-center -translate-x-1/2 ${
+                          axis.options.length === 1
+                            ? "justify-center"
+                            : "justify-between"
+                        }`}
                         style={{
                           left: `${(x / CHART_WIDTH) * 100}%`,
                           paddingTop: `${TOP_Y - 12}px`,
@@ -515,7 +519,7 @@ export default function CsvResultsPage() {
                             return (
                               <span
                                 key={opt}
-                                className="px-2 py-0.5 rounded-full text-[10px] border border-slate-400 bg-white/95 text-slate-700 whitespace-nowrap"
+                                className="px-2 py-0.5 rounded-full text-xs border border-slate-900 bg-white text-black whitespace-nowrap"
                               >
                                 {opt}
                               </span>
@@ -533,7 +537,7 @@ export default function CsvResultsPage() {
                                 )
                               }
                               title={`Filter by ${axis.label}: ${opt}`}
-                              className={`pointer-events-auto cursor-pointer px-2 py-0.5 rounded-full text-[11px] border shadow-xs whitespace-nowrap transition-all ${
+                              className={`pointer-events-auto cursor-pointer px-2 py-0.5 rounded-full text-sm border shadow-xs whitespace-nowrap transition-all ${
                                 isFiltered
                                   ? "bg-[#1C7C7D] text-white border-black font-bold scale-105 z-20"
                                   : isHighlighted
@@ -550,7 +554,7 @@ export default function CsvResultsPage() {
                   })}
                 </div>
               </div>
-              <p className="text-[11px] text-slate-500 mt-3">
+              <p className="text-sm text-slate-500 mt-3">
                 Tip: Click any design option pill above to filter the chart and
                 table, or click a table row to highlight its curve in red.
               </p>
@@ -558,15 +562,15 @@ export default function CsvResultsPage() {
 
             <div className="bg-white border-2 border-black rounded-[21px] p-6 shadow-sm overflow-x-auto">
               <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
-                <h2 className="text-sm font-bold text-[#6A6355] tracking-wider uppercase">
+                <h2 className="text-lg font-bold text-[#6A6355] tracking-wider uppercase">
                   Combinations{" "}
-                  <span className="text-xs text-slate-400 font-normal">
+                  <span className="text-base text-slate-400 font-normal">
                     ({visibleRows.length.toLocaleString()} of{" "}
                     {filteredRows.length.toLocaleString()})
                   </span>
                 </h2>
 
-                <div className="flex items-center gap-2 text-xs">
+                <div className="flex items-center gap-2 text-base">
                   <span className="font-bold text-slate-500">Sort by:</span>
                   {METRIC_AXES.map((m) => (
                     <button
@@ -589,7 +593,7 @@ export default function CsvResultsPage() {
               </div>
 
               <table
-                className="w-full text-left text-xs text-[#4A463C] border-collapse"
+                className="w-full text-left text-base text-[#4A463C] border-collapse"
                 style={{ minWidth: "980px" }}
               >
                 <thead>
@@ -626,9 +630,9 @@ export default function CsvResultsPage() {
                             </td>
                           );
                         })}
-                        <td className="py-2.5 px-2 text-right">
+                        <td className="py-3 px-2 text-right">
                           {isLowest && (
-                            <span className="px-3 py-1 text-[10px] uppercase font-bold text-white bg-[#C8553D] rounded-full">
+                            <span className="px-3 py-1 text-sm uppercase font-bold text-white bg-[#C8553D] rounded-full">
                               LOWEST
                             </span>
                           )}
@@ -640,7 +644,7 @@ export default function CsvResultsPage() {
               </table>
 
               {totalPages > 1 && (
-                <div className="flex items-center justify-between pt-4 text-xs font-bold text-slate-600">
+                <div className="flex items-center justify-between pt-4 text-sm font-bold text-slate-600">
                   <span>
                     Page {safePage} of {totalPages}
                   </span>

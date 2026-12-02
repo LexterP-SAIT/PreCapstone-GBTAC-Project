@@ -1,42 +1,30 @@
-// The shapes of the answers that come back from the Java server (Server.java).
-
-export interface ServerOption {
-  key: string;
-  label: string;
-  source: string;
-}
-
-export interface ServerVariable {
-  id: string;
-  title: string;
-  envelope: boolean;
-  options: ServerOption[];
-}
-
-export interface ServerOptions {
-  variables: ServerVariable[];
-  limits: { maxSims: number; maxCombos: number };
-  factors: { gridEf: number; gasEf: number };
-}
-
-// One design combination with its results
+// One combination that comes back from the Java server. Only the parts we use are described.
 export interface ResultRow {
-  [column: string]: string | number | boolean | undefined;
-  hdi: number;
-  eui: number;
+  ceiling: string;
+  shgc: string;
+  uvalue: string;
+  airtightness: string;
+  wall: string;
+  dwhr: string;
+  heating: string;
+  ventilation: string;
+  dhw: string;
   energyKwh: number;
+  hdi: number;
   co2Kg: number;
-  bestCarbon?: boolean;
-  bestEnergy?: boolean;
-  error?: string;
+  bestCarbon: boolean;
+  bestEnergy: boolean;
+  error?: string; // only there if EnergyPlus failed for this one
 }
 
+// What GET /api/batch?id=... answers.
 export interface Batch {
   batchId: string;
-  status: string; // "RUNNING" or "DONE"
   name: string;
-  done?: number;
-  total?: number;
-  params?: { combinations?: number; gridEf?: number; gasEf?: number };
   results: ResultRow[];
+}
+
+// What POST /api/simulate answers.
+export interface SimulateResponse {
+  batchId: string;
 }
