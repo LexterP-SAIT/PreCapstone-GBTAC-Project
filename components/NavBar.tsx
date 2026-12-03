@@ -7,12 +7,20 @@ const Navbar = () => {
         <h1 className="text-lg font-bold text-slate-900">
           Building Simulation
         </h1>
-        <Link
-          href="/#inputs"
-          className="text-sm font-semibold text-blue-700 bg-blue-100 px-3 py-1 rounded-full hover:bg-blue-200"
-        >
-          ← Change options
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link
+            href="/history"
+            className="text-sm font-semibold text-teal-800 bg-teal-100 px-3 py-1 rounded-full hover:bg-teal-200"
+          >
+            Project History
+          </Link>
+          <Link
+            href="/#inputs"
+            className="text-sm font-semibold text-blue-700 bg-blue-100 px-3 py-1 rounded-full hover:bg-blue-200"
+          >
+            ← Change options
+          </Link>
+        </div>
       </div>
     </header>
   );

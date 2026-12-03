@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import House, { HouseHandle } from "@/components/House";
 import Person from "@/components/Person";
 import { STREET, FOCUS_HOUSE } from "@/lib/street";
@@ -119,6 +120,9 @@ const LandingScreen = () => {
           <a href="#inputs" className="text-slate-800 font-semibold text-base py-2 px-1 hover:underline underline-offset-4">
             Choose options
           </a>
+          <Link href="/history" className="text-slate-800 font-semibold text-base py-2 px-1 hover:underline underline-offset-4">
+            Project History
+          </Link>
         </nav>
 
         {/* back layer: sky art, hills and far houses */}
