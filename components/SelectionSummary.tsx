@@ -1,11 +1,11 @@
 import { GROUPS } from "@/data/options";
 
 interface SelectionSummaryProps {
-  selections: (number | null)[];
+  selections: number[][];
   currentGroup: number;
 }
 
-// The "Your selections so far" cards. Display only: shows the starting choices.
+// The "Your selections so far" cards. Shows the ticked options of every group.
 const SelectionSummary = ({
   selections,
   currentGroup,
@@ -17,7 +17,7 @@ const SelectionSummary = ({
       </h3>
       <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
         {GROUPS.map((group, index) => {
-          const picked = selections[index];
+          const ticked = selections[index];
           return (
             <li
               key={group.key}
@@ -33,9 +33,16 @@ const SelectionSummary = ({
                   {group.tab}
                 </span>
               </span>
-              {picked !== null ? (
-                <span className="text-base font-bold px-3.5 py-1 rounded-full bg-slate-200 text-slate-900">
-                  {group.options[picked].short}
+              {ticked.length > 0 ? (
+                <span className="flex flex-wrap gap-1.5">
+                  {ticked.map((position) => (
+                    <span
+                      key={position}
+                      className="text-base font-bold px-3.5 py-1 rounded-full bg-slate-200 text-slate-900"
+                    >
+                      {group.options[position].short}
+                    </span>
+                  ))}
                 </span>
               ) : (
                 <span className="text-base font-semibold text-slate-400">
