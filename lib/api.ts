@@ -8,6 +8,7 @@ const API = "http://localhost:8080/api";
 // selections: for each group, the positions of the ticked options.
 // Gives back the id of the run, which the results page needs.
 export const runEnergyPlus = async (
+  studyName: string,
   selections: number[][],
 ): Promise<string> => {
   // One entry per part: the Java name of the part, and the Java names of the ticked options.
@@ -19,7 +20,7 @@ export const runEnergyPlus = async (
   const response = await fetch(API + "/simulate", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: "Calgary insulation study", choices }),
+    body: JSON.stringify({ name: studyName, choices }),
   });
   if (!response.ok) {
     throw new Error("The server answered " + response.status);

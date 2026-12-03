@@ -5,11 +5,12 @@ import { GROUPS, MAX_COMBINATIONS, MAX_RUNS } from "@/data/options";
 import { runEnergyPlus } from "@/lib/api";
 
 interface RunBarProps {
+  studyName: string;
   selections: number[][]; // for each group, the positions of the ticked options
 }
 
 // The bar at the bottom. Run sends the ticked options to the Java server, which runs EnergyPlus.
-const RunBar = ({ selections }: RunBarProps) => {
+const RunBar = ({ studyName, selections }: RunBarProps) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const router = useRouter(); // lets our code open another page, without a click on a Link
@@ -32,10 +33,8 @@ const RunBar = ({ selections }: RunBarProps) => {
   if (missing.length > 0) {
     problem = "Pick at least one option in: " + missing.join(", ");
   } else if (combinations > MAX_COMBINATIONS) {
-    problem =
-      "Over the limit of " +
-      MAX_COMBINATIONS.toLocaleString() +
-      " combinations. Remove some options.";
+    problem = "Over the limit of " + MAX_COMBINATIONS.toLocaleString();
+    (" combinations. Remove some options.");
   } else if (runs > MAX_RUNS) {
     problem =
       "Over the limit of " +
@@ -48,7 +47,7 @@ const RunBar = ({ selections }: RunBarProps) => {
     setLoading(true);
     setError("");
     try {
-      const id = await runEnergyPlus(selections); // waits until EnergyPlus is done (lib/api.ts)
+      const id = await runEnergyPlus(studyName, selections); // waits until EnergyPlus is done (lib/api.ts)
       router.push("/results/" + id); // then opens the results page by itself
     } catch (problem) {
       setError("Could not run EnergyPlus. Is the Java server running?");
