@@ -11,6 +11,7 @@ import RunBar from "@/components/RunBar";
 
 const OptionPicker = () => {
   const [currentGroup, setCurrentGroup] = useState(0);
+  const [studyName, setStudyName] = useState("Calgary insulation study");
   const [selections, setSelections] = useState(
     GROUPS.map(() => [] as number[]),
   );
@@ -105,8 +106,10 @@ const OptionPicker = () => {
           </label>
           <input
             id="study"
-            readOnly
-            value="Calgary insulation study"
+            value={studyName}
+            onChange={(e) => setStudyName(e.target.value)}
+            placeholder="Name this study"
+            maxLength={80}
             className="flex-1 min-w-64 max-w-md min-h-11 px-3.5 rounded-lg border-2 border-slate-900 bg-white font-semibold"
           />
         </div>
@@ -280,7 +283,7 @@ const OptionPicker = () => {
 
         <SelectionSummary selections={selections} currentGroup={currentGroup} />
 
-        <RunBar selections={selections} />
+        <RunBar studyName={studyName} selections={selections} />
       </div>
     </main>
   );

@@ -29,15 +29,30 @@ const LandingScreen = () => {
   // Scrolling moves the researchers along the street. The scene is changed directly (not with state),
   // because React would otherwise redraw the whole street on every scroll event.
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     let current = 0;
     let target = 0;
     let frame = 0;
     let finished = false; // set when the page is left, so no late frame touches removed elements
 
     const paint = (p: number, moving: boolean) => {
-      if (!personA.current || !personB.current || !people.current || !farG.current || !midG.current) return;
-      if (!titleBox.current || !heroCol.current || !startBtn.current || !hint.current) return;
+      if (
+        !personA.current ||
+        !personB.current ||
+        !people.current ||
+        !farG.current ||
+        !midG.current
+      )
+        return;
+      if (
+        !titleBox.current ||
+        !heroCol.current ||
+        !startBtn.current ||
+        !hint.current
+      )
+        return;
 
       const w = window.innerWidth;
       const h = window.innerHeight;
@@ -52,10 +67,18 @@ const LandingScreen = () => {
       const bx = ax - 96 - 8 * Math.sin(p * 18);
       const bob = moving ? Math.sin(p * 160) * 2.2 : 0;
 
-      personA.current.setAttribute("transform", `translate(${ax},${868 + bob}) scale(1.9)`);
-      personB.current.setAttribute("transform", `translate(${bx},${878 - bob}) scale(1.75)`);
+      personA.current.setAttribute(
+        "transform",
+        `translate(${ax},${868 + bob}) scale(1.9)`,
+      );
+      personB.current.setAttribute(
+        "transform",
+        `translate(${bx},${878 - bob}) scale(1.75)`,
+      );
       people.current.setAttribute("class", moving ? "walking" : "");
-      houses.current.forEach((house, i) => house?.setProgress(p, 0.06 + i * 0.085));
+      houses.current.forEach((house, i) =>
+        house?.setProgress(p, 0.06 + i * 0.085),
+      );
       farG.current.setAttribute("transform", `translate(${-pan * p * 0.45},0)`);
       midG.current.setAttribute("transform", `translate(${-pan * p},0)`);
 
@@ -80,7 +103,11 @@ const LandingScreen = () => {
     const measure = () => {
       if (finished || !wrap.current) return;
       const box = wrap.current.getBoundingClientRect();
-      target = clamp(-box.top / Math.max(1, wrap.current.offsetHeight - window.innerHeight), 0, 1);
+      target = clamp(
+        -box.top / Math.max(1, wrap.current.offsetHeight - window.innerHeight),
+        0,
+        1,
+      );
       if (!frame) frame = requestAnimationFrame(tick);
     };
 
@@ -108,25 +135,34 @@ const LandingScreen = () => {
           className="absolute z-20 top-0 inset-x-0 flex justify-center items-center
             gap-4 sm:gap-8 lg:gap-16 px-4 pt-3.5"
         >
-          <a href="#top" className="text-slate-800 font-semibold text-base py-2 px-1 hover:underline underline-offset-4">
+          <a
+            href="#top"
+            className="text-slate-800 font-semibold text-base py-2 px-1 hover:underline underline-offset-4"
+          >
             Welcome
           </a>
-          <span
-            aria-hidden="true"
-            className="w-14 h-14 rounded-full bg-slate-800 text-white text-2xl grid place-items-center shrink-0"
+
+          <a
+            href="#inputs"
+            className="text-slate-800 font-semibold text-base py-2 px-1 hover:underline underline-offset-4"
           >
-            ⌂
-          </span>
-          <a href="#inputs" className="text-slate-800 font-semibold text-base py-2 px-1 hover:underline underline-offset-4">
             Choose options
           </a>
-          <Link href="/history" className="text-slate-800 font-semibold text-base py-2 px-1 hover:underline underline-offset-4">
+          <Link
+            href="/history"
+            className="text-slate-800 font-semibold text-base py-2 px-1 hover:underline underline-offset-4"
+          >
             Project History
           </Link>
         </nav>
 
         {/* back layer: sky art, hills and far houses */}
-        <svg className="absolute inset-0 w-full h-full block" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <svg
+          className="absolute inset-0 w-full h-full block"
+          viewBox="0 0 1600 900"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
           <circle cx="1290" cy="150" r="96" fill="#FFF3B0" opacity=".35" />
           <circle cx="1290" cy="150" r="58" fill="#FFE46B" />
           <g fill="#fff" opacity=".92">
@@ -156,11 +192,17 @@ const LandingScreen = () => {
           </g>
         </svg>
 
-        <div ref={heroCol} className="absolute z-10 inset-x-0 top-1/4 text-center px-4 will-change-transform">
+        <div
+          ref={heroCol}
+          className="absolute z-10 inset-x-0 top-1/4 text-center px-4 will-change-transform"
+        >
           <div ref={titleBox}>
             <h1
               className="font-display font-normal uppercase text-slate-800
-                leading-none text-5xl sm:text-7xl lg:text-8xl xl:text-9xl text-balance">Eco Structure</h1>
+                leading-none text-5xl sm:text-7xl lg:text-8xl xl:text-9xl text-balance"
+            >
+              Eco Structure
+            </h1>
           </div>
           <div ref={startBtn} className="mt-4 sm:mt-6">
             <a
@@ -175,7 +217,12 @@ const LandingScreen = () => {
         </div>
 
         {/* front layer: lawn, the street, the researchers */}
-        <svg className="absolute inset-0 w-full h-full block" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <svg
+          className="absolute inset-0 w-full h-full block"
+          viewBox="0 0 1600 900"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
           <defs>
             <linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#8FCB63" />
@@ -186,15 +233,34 @@ const LandingScreen = () => {
           <rect x="-400" y="792" width="2400" height="46" fill="#E5DFD2" />
           <g ref={midG}>
             {STREET.map((design, i) => (
-              <House key={i} ref={(handle) => { houses.current[i] = handle; }} design={design} x={design.x} />
+              <House
+                key={i}
+                ref={(handle) => {
+                  houses.current[i] = handle;
+                }}
+                design={design}
+                x={design.x}
+              />
             ))}
           </g>
           <g ref={people}>
             <g ref={personA}>
-              <Person coat="#F2778C" arm="#F2C9A5" pants="#3F6FA8" cap="#FFFFFF" capBrim="#E5E9EE" />
+              <Person
+                coat="#F2778C"
+                arm="#F2C9A5"
+                pants="#3F6FA8"
+                cap="#FFFFFF"
+                capBrim="#E5E9EE"
+              />
             </g>
             <g ref={personB}>
-              <Person coat="#4C9A7B" arm="#F2C9A5" pants="#8A7A5E" hardHat carry="plans" />
+              <Person
+                coat="#4C9A7B"
+                arm="#F2C9A5"
+                pants="#8A7A5E"
+                hardHat
+                carry="plans"
+              />
             </g>
           </g>
         </svg>
