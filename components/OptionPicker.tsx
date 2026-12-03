@@ -78,12 +78,23 @@ const OptionPicker = () => {
   return (
     <main id="inputs" className="bg-white pt-14">
       <div className="max-w-6xl mx-auto px-4 pb-32">
-        <p className="text-sm font-extrabold tracking-widest uppercase text-red-700">
-          Step 1 of 2 · Design options
-        </p>
-        <h2 className="text-[clamp(28px,4.4vw,44px)] leading-tight font-extrabold text-slate-900 mt-1.5 mb-2.5 text-balance">
-          What should we build?
-        </h2>
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-2.5">
+          <div>
+            <p className="text-sm font-extrabold tracking-widest uppercase text-red-700">
+              Step 1 of 2 · Design options
+            </p>
+            <h2 className="text-[clamp(28px,4.4vw,44px)] leading-tight font-extrabold text-slate-900 mt-1.5 text-balance">
+              What should we build?
+            </h2>
+          </div>
+          <Link
+            href="/history"
+            className="min-h-10 px-4 rounded-xl border-2 border-slate-900 bg-teal-100 text-teal-900 text-sm font-bold
+              grid place-items-center hover:bg-teal-200 transition-colors"
+          >
+            Project History
+          </Link>
+        </div>
 
         <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 mb-5">
           <label

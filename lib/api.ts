@@ -31,10 +31,18 @@ export const runEnergyPlus = async (
 // Asks the Java server for the results of one run.
 // Gives back null if there is no run with that id.
 export const getResults = async (id: string): Promise<Batch | null> => {
-  const response = await fetch(API + "/batch?id=" + id);
-  if (!response.ok) {
-    return null;
+  const path = "/batch?id=" + encodeURIComponent(id);
+  for (const base of [API, "http://127.0.0.1:8080/api"]) {
+    try {
+      const response = await fetch(base + path, { cache: "no-store" });
+      if (!response.ok) {
+        return null;
+      }
+      const data: Batch = await response.json();
+      return data;
+    } catch {
+      // Fall back to 127.0.0.1 if localhost fails (e.g. IPv6 ::1), or return null if server is offline.
+    }
   }
-  const data: Batch = await response.json();
-  return data;
+  return null;
 };
